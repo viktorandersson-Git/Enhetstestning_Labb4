@@ -1,0 +1,37 @@
+Dokumentation - Buggrapport
+Bibliotekssystem (Enhetstestning Labb 4)
+
+1. LibrarySystem.cs / AddBook
+   Rad: 30 (books.Add utan validering)
+   Bugg: Ingen validering av ISBN - böcker utan ISBN kunde läggas till
+   Åtgärd: La till en kontroll som kräver att ISBN är minst 10 tecken
+
+2. LibrarySystem.cs / AddBook
+   Rad: 30 (books.Add utan dublettkontroll)
+   Bugg: Ingen kontroll av duplicerade ISBN-nummer
+   Åtgärd: La till en foreach-loop som jämför nytt ISBN mot befintliga böcker
+
+3. LibrarySystem.cs / RemoveBook
+   Rad: 35 (if-satsen saknar IsBorrowed-kontroll)
+   Bugg: Utlånade böcker kunde tas bort ur systemet
+   Åtgärd: La till kontroll av book.IsBorrowed i if-satsen
+
+4. LibrarySystem.cs / SearchByTitle
+   Rad: 47 (b.Title == title)
+   Bugg: Sökningen var skiftlägeskänslig
+   Åtgärd: Bytte till Contains med StringComparison.OrdinalIgnoreCase
+
+5. LibrarySystem.cs / SearchByTitle
+   Rad: 47 (== operatorn)
+   Bugg: Sökningen krävde exakt matchning istället för delmatchning
+   Åtgärd: Bytte från == till Contains
+
+6. LibrarySystem.cs / ReturnBook
+   Rad: 73 (book.IsBorrowed = false, saknar nollställning av BorrowDate)
+   Bugg: BorrowDate nollställs inte vid återlämning
+   Åtgärd: La till book.BorrowDate = null i ReturnBook-metoden
+
+7. LibrarySystem.cs / CalculateLateFee
+   Rad: 87 (return daysLate + feePerDay)
+   Bugg: Använder addition (+) istället för multiplikation (*)
+   Åtgärd: Ändrade till return daysLate * feePerDay
